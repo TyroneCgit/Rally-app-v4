@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rally v4</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page">
+        <div class="phone-wrapper">
+            <!-- Screen content -->
+            <div class="screen">
+                <img class="bg-image" src="background-image.jpg" alt="">
+                <!-- Status bar -->
+                <div class="status-bar">
+                    <span class="status-time">9:41</span>
+                    <img class="status-right" src="status-right.svg" alt="">
+                </div>
+
+                <!-- Rally logo -->
+                <img class="rally-logo" src="rally-logo.svg" alt="Rally">
+
+                <!-- Bottom navigation -->
+                <nav class="bottom-nav">
+                    <div class="nav-pill">
+                        <div class="nav-items">
+                            <div class="nav-item active">
+                                <div class="nav-bg"></div>
+                                <img class="nav-icon" src="icon-home.svg" alt="">
+                                <span class="nav-label">Home</span>
+                            </div>
+                            <div class="nav-item">
+                                <div class="nav-icon-wrap">
+                                    <img class="nav-icon-inner" src="icon-portfolio.svg" alt="">
+                                </div>
+                                <span class="nav-label">Portfolio</span>
+                            </div>
+                            <div class="nav-item">
+                                <img class="nav-icon" src="icon-search.svg" alt="">
+                                <span class="nav-label">Explore</span>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Bottom banner card (sibling of screen per Figma structure) -->
+            <div class="bottom-banner">
+                <div class="banner-bg">
+                    <!-- Layer 1: price chart (bottom) -->
+                    <img class="banner-chart" src="price-chart.svg" alt="">
+                    <!-- Layer 2: lambo on top of chart -->
+                    <img class="banner-lambo" src="Lambo Silhouette.png" alt="">
+                    <!-- Layer 3: birkin + jordan on top of lambo -->
+                    <img class="banner-birkin" src="birkin-silhouette.png" alt="">
+                    <img class="banner-jordan" src="Nike-jordan-silhouette.png" alt="">
+                </div>
+                <div class="banner-close">
+                    <img src="icon-close.svg" alt="">
+                </div>
+                <p class="banner-title">A new chapter</p>
+                <div class="pika-badge">
+                    <div class="pika-glow">
+                        <div class="pika-glow-bar"></div>
+                    </div>
+                    <span>PIKA</span>
+                </div>
+            </div>
+
+            <!-- iPhone 16 Pro frame overlay -->
+            <img class="phone-frame" src="iPhone 16 Pro - Black Titanium - Portrait.png" alt="">
+        </div>
+    </div>
+
+    <div class="joystick">
+        <div class="joystick-knob"></div>
+    </div>
+
+    <div class="controls-sidebar">
+        <span class="controls-title">Parallax</span>
+        <div class="control-group">
+            <label>Lambo</label>
+            <input type="range" id="lambo-intensity" min="0" max="20" value="4">
+        </div>
+        <div class="control-group">
+            <label>Birkin</label>
+            <input type="range" id="birkin-intensity" min="0" max="20" value="12">
+        </div>
+        <div class="control-group">
+            <label>Jordan</label>
+            <input type="range" id="jordan-intensity" min="0" max="20" value="12">
+        </div>
+        <div class="controls-divider"></div>
+        <span class="controls-title">Size</span>
+        <div class="control-group">
+            <label>Lambo</label>
+            <input type="range" id="lambo-size" min="50" max="200" value="100" step="5">
+        </div>
+        <div class="control-group">
+            <label>Birkin</label>
+            <input type="range" id="birkin-size" min="50" max="200" value="100" step="5">
+        </div>
+        <div class="control-group">
+            <label>Jordan</label>
+            <input type="range" id="jordan-size" min="50" max="200" value="100" step="5">
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        const knob = document.querySelector('.joystick-knob');
+        const base = document.querySelector('.joystick');
+        const phone = document.querySelector('.phone-wrapper');
+        const maxTravel = 22;
+        const maxDeg = 12;
+        let dragging = false;
+        let centerX, centerY;
+
+        // Parallax elements + base transforms (copied from CSS)
+        const lambo = document.querySelector('.banner-lambo');
+        const birkin = document.querySelector('.banner-birkin');
+        const jordan = document.querySelector('.banner-jordan');
+
+        const baseLambo = 'translateX(calc(-50% + 4.5px))';
+        const baseBirkin = 'rotate(169.79deg) scaleY(-1)';
+        const baseJordan = 'rotate(164.45deg) scaleY(-1) scaleX(-1)';
+
+        // Parallax slider refs
+        const sliderLambo = document.getElementById('lambo-intensity');
+        const sliderBirkin = document.getElementById('birkin-intensity');
+        const sliderJordan = document.getElementById('jordan-intensity');
+
+        // Size slider refs
+        const sizeLambo = document.getElementById('lambo-size');
+        const sizeBirkin = document.getElementById('birkin-size');
+        const sizeJordan = document.getElementById('jordan-size');
+
+        // Pika glow bar
+        const pikaGlow = document.querySelector('.pika-glow');
+        const glowMin = -16;   // CSS default left
+        const glowMax = 33;
+
+        // Current parallax offset (updated during drag)
+        let nx = 0, ny = 0;
+
+        function applyTransforms() {
+            const lamboI = Number(sliderLambo.value);
+            const birkinI = Number(sliderBirkin.value);
+            const jordanI = Number(sliderJordan.value);
+
+            const ls = Number(sizeLambo.value) / 100;
+            const bs = Number(sizeBirkin.value) / 100;
+            const js = Number(sizeJordan.value) / 100;
+
+            lambo.style.transform = `translate(${nx * lamboI}px, ${ny * lamboI}px) ${baseLambo} scale(${ls})`;
+            birkin.style.transform = `translate(${nx * birkinI}px, ${ny * birkinI}px) ${baseBirkin} scale(${bs})`;
+            jordan.style.transform = `translate(${nx * jordanI}px, ${ny * jordanI}px) ${baseJordan} scale(${js})`;
+        }
+
+        // Update in real-time when size sliders change
+        sizeLambo.addEventListener('input', applyTransforms);
+        sizeBirkin.addEventListener('input', applyTransforms);
+        sizeJordan.addEventListener('input', applyTransforms);
+
+        function start(e) {
+            e.preventDefault();
+            dragging = true;
+            knob.classList.add('dragging');
+            phone.style.transition = 'none';
+            const rect = base.getBoundingClientRect();
+            centerX = rect.left + rect.width / 2;
+            centerY = rect.top + rect.height / 2;
+        }
+
+        function move(e) {
+            if (!dragging) return;
+            const pt = e.touches ? e.touches[0] : e;
+            let dx = pt.clientX - centerX;
+            let dy = pt.clientY - centerY;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist > maxTravel) {
+                dx = (dx / dist) * maxTravel;
+                dy = (dy / dist) * maxTravel;
+            }
+            knob.style.transform = `translate(${dx}px, ${dy}px)`;
+            const rotY = (dx / maxTravel) * maxDeg;
+            const rotX = -(dy / maxTravel) * maxDeg;
+            phone.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+
+            nx = dx / maxTravel;
+            ny = dy / maxTravel;
+            applyTransforms();
+
+            // Pika glow: map nx (-1..1) to left (glowMin..glowMax)
+            const glowLeft = glowMin + ((nx + 1) / 2) * (glowMax - glowMin);
+            pikaGlow.style.left = glowLeft + 'px';
+        }
+
+        function end() {
+            if (!dragging) return;
+            dragging = false;
+            knob.classList.remove('dragging');
+            knob.style.transform = '';
+            phone.style.transition = '';
+            phone.style.transform = '';
+
+            // Reset parallax offset, keep size
+            nx = 0;
+            ny = 0;
+            applyTransforms();
+
+            // Reset pika glow to default
+            pikaGlow.style.left = '';
+        }
+
+        knob.addEventListener('mousedown', start);
+        knob.addEventListener('touchstart', start, { passive: false });
+        window.addEventListener('mousemove', move);
+        window.addEventListener('touchmove', move, { passive: false });
+        window.addEventListener('mouseup', end);
+        window.addEventListener('touchend', end);
+    })();
+    </script>
+</body>
+</html>

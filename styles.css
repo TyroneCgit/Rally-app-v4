@@ -1,0 +1,449 @@
+/* ===== RESET & BASE ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #000;
+    min-height: 100vh;
+}
+
+.page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    perspective: 1200px;
+}
+
+/* ===== PHONE WRAPPER ===== */
+.phone-wrapper {
+    position: relative;
+    width: 375px;
+    height: 812px;
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out;
+}
+
+.phone-frame {
+    position: absolute;
+    top: -18px;
+    left: -16px;
+    width: 408px;
+    height: 847px;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* ===== SCREEN ===== */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 375px;
+    height: 812px;
+    border-radius: 48px;
+    overflow: hidden;
+    background: #000;
+}
+
+.bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+
+/* ===== STATUS BAR ===== */
+.status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 375px;
+    height: 60px;
+    background: #fff;
+    z-index: 10;
+}
+
+.status-time {
+    position: absolute;
+    left: 36.14px;
+    top: 20px;
+    width: 54px;
+    height: 20px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 22px;
+    letter-spacing: -0.408px;
+    text-align: center;
+    color: #000;
+    font-feature-settings: 'case' 1;
+}
+
+.status-right {
+    position: absolute;
+    left: 285.57px;
+    top: 23px;
+    width: 42.401px;
+    height: 13px;
+}
+
+/* ===== RALLY LOGO ===== */
+.rally-logo {
+    position: absolute;
+    left: 25.81px;
+    top: 60px;
+    width: 50.429px;
+    height: 27.583px;
+    z-index: 5;
+    filter: brightness(0) invert(1);
+}
+
+
+/* ===== BOTTOM BANNER ===== */
+.bottom-banner {
+    position: absolute;
+    left: 14px;
+    top: 632px;
+    width: 346px;
+    height: 80px;
+    z-index: 50;
+}
+
+.banner-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0px 2px 3.5px 0px rgba(0,0,0,0.25);
+}
+
+/* Layer 1: price chart (bottom) */
+.banner-chart {
+    position: absolute;
+    left: 0;
+    top: 22px;
+    width: 365px;
+    height: 116px;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+/* Layer 2: lambo on top of chart */
+.banner-lambo {
+    position: absolute;
+    left: 50%;
+    top: -32px;
+    width: 335px;
+    height: 144px;
+    transform: translateX(calc(-50% + 4.5px));
+    object-fit: contain;
+    opacity: 1;
+    filter: blur(0.127px);
+    z-index: 2;
+}
+
+/* Layer 3: birkin + jordan on top of lambo */
+.banner-birkin {
+    position: absolute;
+    left: -4px;
+    top: -16px;
+    width: 105px;
+    height: 105px;
+    transform: rotate(169.79deg) scaleY(-1);
+    object-fit: contain;
+    opacity: 1;
+    z-index: 4;
+}
+
+.banner-jordan {
+    position: absolute;
+    left: 221px;
+    top: -3px;
+    width: 109px;
+    height: 87px;
+    transform: rotate(164.45deg) scaleY(-1) scaleX(-1);
+    object-fit: contain;
+    opacity: 1;
+    z-index: 4;
+}
+
+.banner-close {
+    position: absolute;
+    left: 316px;
+    top: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 20px;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    cursor: pointer;
+}
+
+.banner-close img {
+    width: 16px;
+    height: 16px;
+}
+
+.banner-title {
+    position: absolute;
+    left: 173px;
+    top: 16px;
+    transform: translateX(-50%);
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    opacity: 0.9;
+    white-space: nowrap;
+    z-index: 3;
+    font-family: 'PP Neue Montreal', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.pika-badge {
+    position: absolute;
+    left: 50%;
+    top: 38px;
+    transform: translateX(calc(-50% - 0.5px));
+    background: linear-gradient(90deg, #FCA948 0%, #FCA948 100%);
+    padding: 5px 8px;
+    border-radius: 8px;
+    z-index: 3;
+    overflow: hidden;
+}
+
+.pika-glow {
+    position: absolute;
+    left: -16px;
+    top: -23px;
+    width: 32.616px;
+    height: 61.058px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pika-glow-bar {
+    width: 11.433px;
+    height: 61.03px;
+    background: #f5cc9a;
+    filter: blur(5px);
+    transform: rotate(-21.08deg);
+}
+
+.pika-badge span {
+    font-family: 'Geist Mono', 'SF Mono', 'SFMono-Regular', 'Menlo', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: #040403;
+    position: relative;
+    z-index: 2;
+    line-height: 1;
+}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav {
+    position: absolute;
+    bottom: -0.03px;
+    left: 2px;
+    width: 375px;
+    padding: 24px 16px;
+    border-radius: 20px 20px 0 0;
+    z-index: 20;
+}
+
+.nav-pill {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.34);
+    border: 1px solid #f8f8f8;
+    border-radius: 471.909px;
+    padding: 4px;
+}
+
+.nav-items {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 71px;
+    padding-bottom: 6px;
+    position: relative;
+}
+
+.nav-item.active {
+    padding-top: 2px;
+    padding-bottom: 8px;
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.nav-bg {
+    position: absolute;
+    top: -0.51px;
+    left: 0;
+    width: 71px;
+    height: 45px;
+    background: #808080;
+    border-radius: 100px;
+}
+
+.nav-icon {
+    width: 24px;
+    height: 24px;
+    margin-bottom: -6px;
+    position: relative;
+    z-index: 1;
+}
+
+.nav-icon-wrap {
+    width: 24px;
+    height: 24px;
+    margin-bottom: -6px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-icon-inner {
+    width: 16px;
+    height: 16px;
+}
+
+.nav-label {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 22px;
+    letter-spacing: -0.5px;
+    text-align: center;
+    color: #747981;
+    position: relative;
+    z-index: 1;
+}
+
+.nav-item.active .nav-label {
+    color: #fff;
+}
+
+/* ===== JOYSTICK ===== */
+.joystick {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.joystick-knob {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    cursor: grab;
+    transition: transform 0.15s ease-out;
+}
+
+.joystick-knob.dragging {
+    cursor: grabbing;
+    transition: none;
+}
+
+/* ===== CONTROLS SIDEBAR ===== */
+.controls-sidebar {
+    position: fixed;
+    top: 50%;
+    left: 24px;
+    transform: translateY(-50%);
+    width: 180px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 16px;
+    z-index: 200;
+}
+
+.controls-title {
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 12px;
+}
+
+.control-group {
+    margin-bottom: 10px;
+}
+
+.control-group:last-child {
+    margin-bottom: 0;
+}
+
+.control-group label {
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 4px;
+}
+
+.control-group input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+    outline: none;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    border: none;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.controls-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    margin: 12px 0;
+}
