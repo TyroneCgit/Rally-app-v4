@@ -81,29 +81,29 @@
         <span class="controls-title">Parallax</span>
         <div class="control-group">
             <label>Lambo</label>
-            <input type="range" id="lambo-intensity" min="0" max="20" value="4">
+            <input type="range" id="lambo-intensity" min="0" max="20" value="1">
         </div>
         <div class="control-group">
             <label>Birkin</label>
-            <input type="range" id="birkin-intensity" min="0" max="20" value="12">
+            <input type="range" id="birkin-intensity" min="0" max="20" value="5">
         </div>
         <div class="control-group">
             <label>Jordan</label>
-            <input type="range" id="jordan-intensity" min="0" max="20" value="12">
+            <input type="range" id="jordan-intensity" min="0" max="20" value="4">
         </div>
         <div class="controls-divider"></div>
         <span class="controls-title">Size</span>
         <div class="control-group">
             <label>Lambo</label>
-            <input type="range" id="lambo-size" min="50" max="200" value="100" step="5">
+            <input type="range" id="lambo-size" min="50" max="200" value="85" step="5">
         </div>
         <div class="control-group">
             <label>Birkin</label>
-            <input type="range" id="birkin-size" min="50" max="200" value="100" step="5">
+            <input type="range" id="birkin-size" min="50" max="200" value="80" step="5">
         </div>
         <div class="control-group">
             <label>Jordan</label>
-            <input type="range" id="jordan-size" min="50" max="200" value="100" step="5">
+            <input type="range" id="jordan-size" min="50" max="200" value="115" step="5">
         </div>
     </div>
 
@@ -158,7 +158,13 @@
             jordan.style.transform = `translate(${nx * jordanI}px, ${ny * jordanI}px) ${baseJordan} scale(${js})`;
         }
 
-        // Update in real-time when size sliders change
+        // Apply initial slider values on load
+        applyTransforms();
+
+        // Update in real-time when any slider changes
+        sliderLambo.addEventListener('input', applyTransforms);
+        sliderBirkin.addEventListener('input', applyTransforms);
+        sliderJordan.addEventListener('input', applyTransforms);
         sizeLambo.addEventListener('input', applyTransforms);
         sizeBirkin.addEventListener('input', applyTransforms);
         sizeJordan.addEventListener('input', applyTransforms);
